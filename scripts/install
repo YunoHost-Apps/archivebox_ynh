@@ -71,7 +71,7 @@ pushd $data_dir
 	ynh_hide_warnings ynh_exec_as_app $archivebox_cmd manage shell -c \
     "from django.contrib.auth.models import User; u=User.objects.get(username='$admin'); u.set_password('$password'); u.save()"
     ynh_exec_as_app $archivebox_cmd config --set CHROME_BINARY=chromium
-    ynh_exec_as_app $archivebox_cmd archivebox install chrome
+    ynh_exec_as_app $archivebox_cmd install chrome
 	
 	ynh_script_progression "Finishing Archivebox Setup"
 	ynh_hide_warnings ynh_exec_as_app $archivebox_cmd init --setup
