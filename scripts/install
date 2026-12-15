@@ -49,16 +49,6 @@ ynh_script_progression "Installing $app's dependencies..."
 archivebox_cmd="$install_dir/.venv/bin/archivebox"
 
 #=================================================
-# ADD A CONFIGURATION
-#=================================================
-ynh_script_progression "Adding a configuration file..."
-
-ynh_config_add --template="ArchiveBox.conf" --destination="$data_dir/ArchiveBox.conf"
-
-chmod 600 "$data_dir/ArchiveBox.conf"
-chown $app:$app "$data_dir/ArchiveBox.conf"
-
-#=================================================
 # INITIALIZE ARCHIVEBOX
 #=================================================
 ynh_script_progression "Initializing $app" 
