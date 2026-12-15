@@ -33,7 +33,6 @@ ynh_script_progression "Preparing UV..."
     echo "PATH=$install_dir/.uv:\$PATH" >> $install_dir/.bashrc 
     echo "UV_PYTHON_INSTALL_DIR=$install_dir/.python_runtime" >> $install_dir/.bashrc 
     echo "UV_CACHE_DIR=$install_dir/.uv_cache" >> $install_dir/.bashrc
-    echo 'export PATH=$path_with_nodejs' >> $install_dir/.bashrc
 
 #=================================================
 # UV PROJECT INSTALLATION
@@ -48,15 +47,6 @@ ynh_script_progression "Installing $app's dependencies..."
 
 # we use this virtualenv archivebox for further commands now
 archivebox_cmd="$install_dir/.venv/bin/archivebox"
-
-#=================================================
-# INSTALL NODE DEPENDENCIES
-#=================================================
-ynh_script_progression "Installing node dependencies..."
-
-pushd $install_dir
-	ynh_hide_warnings npm ci
-popd
 
 #=================================================
 # ADD A CONFIGURATION
