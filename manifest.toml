@@ -119,6 +119,10 @@ ram.runtime = "50M"
         "ripgrep",
         "build-essential",
         "python3-dev",
+        "tesseract-ocr",
+        "tesseract-ocr-eng",
+        "libjxl-tools",
+        "poppler-utils",
         ]
     packages_from_raw_bash = """
         if [[ $YNH_DEBIAN_VERSION == "bookworm" ]]; then

@@ -87,7 +87,7 @@ chown $app:$app "$data_dir/ArchiveBox.conf"
 ynh_script_progression "Finishing Archivebox Setup" 
 
 pushd "$data_dir"
-    ynh_exec_as_app $archivebox_cmd config --set CHROME_BINARY=chromium
+    ynh_exec_as_app $archivebox_cmd config --set CHROME_BINARY=$(which chromium)
     ynh_exec_as_app $archivebox_cmd install chrome
     ynh_hide_warnings ynh_exec_as_app $archivebox_cmd init --setup
     ynh_hide_warnings ynh_exec_as_app $archivebox_cmd update --migrate-only
