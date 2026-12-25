@@ -85,7 +85,7 @@ ynh_script_progression "Finishing Archivebox Setup"
 
 pushd "$data_dir"
     ynh_hide_warnings ynh_exec_as_app $archivebox_cmd init
-    ynh_hide_warnings ynh_exec_as_app $archivebox_cmd install    
+    ynh_hide_warnings ynh_exec_as_app $archivebox_cmd install --binproviders apt,env,pip,npm,pnpm
     ynh_hide_warnings ynh_exec_as_app $archivebox_cmd update --migrate-only  
 popd
 
