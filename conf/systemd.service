@@ -30,7 +30,8 @@ ProtectKernelModules=yes
 ProtectKernelTunables=yes
 LockPersonality=yes
 SystemCallArchitectures=native
-SystemCallFilter=~@clock @debug @module @mount @obsolete @reboot @swap @cpu-emulation
+SystemCallFilter=~@clock @debug @module @mount @obsolete @reboot @swap @cpu-emulation @setuid @privileged
+SystemCallFilter=chown
 
 # Denying access to capabilities that should not be relevant for webapps
 # Doc: https://man7.org/linux/man-pages/man7/capabilities.7.html
