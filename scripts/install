@@ -11,7 +11,7 @@ source /usr/share/yunohost/helpers
 #=================================================
 
 admin_mail=$(ynh_user_get_info --username="$admin" --key="mail")
-python_version=3.11
+python_version=3.13
 
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
@@ -48,25 +48,6 @@ ynh_script_progression "Installing $app's dependencies..."
 
 # we use this virtualenv archivebox for further commands now
 archivebox_cmd="$install_dir/.venv/bin/archivebox"
-
-#=================================================
-# INSTALL NODE DEPENDENCIES
-#=================================================
-ynh_script_progression "Installing node dependencies..."
-
-pushd $install_dir
-	ynh_hide_warnings npm ci
-popd
-
-#=================================================
-# ADD A CONFIGURATION
-#=================================================
-ynh_script_progression "Adding a configuration file..."
-
-ynh_config_add --template="ArchiveBox.conf" --destination="$data_dir/ArchiveBox.conf"
-
-chmod 600 "$data_dir/ArchiveBox.conf"
-chown $app:$app "$data_dir/ArchiveBox.conf"
 
 #=================================================
 # INITIALIZE ARCHIVEBOX
