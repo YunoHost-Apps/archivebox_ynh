@@ -63,7 +63,7 @@ pushd $data_dir
     "from django.contrib.auth.models import User; u=User.objects.get(username='$admin'); u.set_password('$password'); u.save()"
 	
 	ynh_script_progression "Finishing Archivebox Setup"
-	ynh_hide_warnings ynh_exec_as_app $archivebox_cmd init --setup
+	ynh_hide_warnings ynh_exec_as_app $archivebox_cmd install
 popd
 
 #=================================================
