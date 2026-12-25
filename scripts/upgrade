@@ -10,7 +10,7 @@ source /usr/share/yunohost/helpers
 # STORE SETTINGS
 #=================================================
 
-python_version=3.11
+python_version=3.13
 
 #=================================================
 # STOP SYSTEMD SERVICE
@@ -62,6 +62,11 @@ ynh_script_progression "Upgrading $app's dependencies..."
 
 #ynh_hide_warnings uv sync --no-dev --python "$python_version" --project "$install_dir"
 
+# recreate venv if not 3.14
+ if [ "$python_version" != "3.13" ]; then
+  ynh_safe_rm "$install_dir/.venv"
+ fi 
+
 if [ ! -d "$install_dir/.venv" ]; then
     ynh_hide_warnings uv venv --python "$python_version" "$install_dir/.venv"
 fi
@@ -76,9 +81,9 @@ archivebox_cmd="$install_dir/.venv/bin/archivebox"
 #=================================================
 ynh_script_progression "Upgrading node dependencies..."
 
-pushd "$install_dir"
-    ynh_hide_warnings npm ci
-popd
+# pushd "$install_dir"
+#    ynh_hide_warnings npm ci
+# popd
 
 #=================================================
 # UPDATE A CONFIG FILE
