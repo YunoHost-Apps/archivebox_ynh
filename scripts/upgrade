@@ -84,7 +84,9 @@ archivebox_cmd="$install_dir/.venv/bin/archivebox"
 ynh_script_progression "Finishing Archivebox Setup" 
 
 pushd "$data_dir"
-    ynh_hide_warnings ynh_exec_as_app $archivebox_cmd init --setup
+    ynh_hide_warnings ynh_exec_as_app $archivebox_cmd init
+    ynh_hide_warnings ynh_exec_as_app $archivebox_cmd install    
+    ynh_hide_warnings ynh_exec_as_app $archivebox_cmd update --migrate-only  
 popd
 
 #=================================================
