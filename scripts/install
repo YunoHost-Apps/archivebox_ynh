@@ -55,6 +55,10 @@ archivebox_cmd="$install_dir/.venv/bin/archivebox"
 ynh_script_progression "Initializing $app" 
 
 pushd $data_dir
+    mkdir -p tmp
+    mkdir -p logs
+    chown -R "$app:$app" .
+
 	ynh_hide_warnings ynh_exec_as_app $archivebox_cmd init
 
 	ynh_exec_as_app $archivebox_cmd manage createsuperuser --username "$admin" --email "$admin_mail" --noinput || true
@@ -64,7 +68,13 @@ pushd $data_dir
 	
 	ynh_script_progression "Finishing Archivebox Setup"
 	ynh_hide_warnings ynh_exec_as_app $archivebox_cmd install --binproviders apt,env,pip,npm,pnpm
+
+    ynh_hide_warnings ynh_exec_as_app $archivebox_cmd config --set DEBUG=True
+
+    chown -R "$app:$app" .
 popd
+
+ynh_exec_as_app $archivebox_cmd version
 
 #=================================================
 # SYSTEM CONFIGURATION
@@ -89,6 +99,8 @@ ynh_script_progression "Starting a systemd service..."
 
 # Start a systemd service
 ynh_systemctl --service="$app" --action="start"
+
+ynh_exec_as_app $archivebox_cmd status
 
 #=================================================
 # END OF SCRIPT
