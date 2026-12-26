@@ -74,7 +74,7 @@ pushd $data_dir
     chown -R "$app:$app" .
 popd
 
-ynh_exec_as_app $archivebox_cmd version
+#ynh_exec_as_app $archivebox_cmd version
 
 #=================================================
 # SYSTEM CONFIGURATION
@@ -100,7 +100,7 @@ ynh_script_progression "Starting a systemd service..."
 # Start a systemd service
 ynh_systemctl --service="$app" --action="start"
 
-ynh_exec_as_app $archivebox_cmd status
+#ynh_exec_as_app $archivebox_cmd status
 
 #=================================================
 # END OF SCRIPT
