@@ -57,7 +57,7 @@ ynh_script_progression "Initializing $app"
 pushd $data_dir
     mkdir -p tmp
     mkdir -p logs
-    chown -R "$app:$app" .
+    chown -R "$app:www-data" .
 
 	ynh_hide_warnings ynh_exec_as_app $archivebox_cmd init
 
@@ -71,7 +71,7 @@ pushd $data_dir
 
     ynh_hide_warnings ynh_exec_as_app $archivebox_cmd config --set DEBUG=True
 
-    chown -R "$app:$app" .
+    chown -R "$app:www-data" .
 popd
 
 #ynh_exec_as_app $archivebox_cmd version
