@@ -30,6 +30,7 @@ ProtectKernelModules=yes
 ProtectKernelTunables=yes
 LockPersonality=yes
 SystemCallArchitectures=native
+# Details fot SystemCallFilter: https://github.com/ArchiveBox/ArchiveBox/discussions/2079
 SystemCallFilter=~@clock @debug @module @mount @obsolete @reboot @swap @cpu-emulation @privileged @setuid:EPERM @chown:EPERM
 SystemCallFilter=chown chown32 fchownat
 
