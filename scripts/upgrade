@@ -10,7 +10,7 @@ source /usr/share/yunohost/helpers
 # STORE SETTINGS
 #=================================================
 
-python_version=3.11
+python_version=3.13
 
 #=================================================
 # STOP SYSTEMD SERVICE
@@ -62,6 +62,12 @@ ynh_script_progression "Upgrading $app's dependencies..."
 
 #ynh_hide_warnings uv sync --no-dev --python "$python_version" --project "$install_dir"
 
+# recreate venv if not 3.14
+# if [ "$python_version" != "3.13" ]; then
+ if ynh_app_upgrading_from_version_before_or_equal_to 0.7.4~ynh13; then
+  ynh_safe_rm "$install_dir/.venv"
+ fi 
+
 if [ ! -d "$install_dir/.venv" ]; then
     ynh_hide_warnings uv venv --python "$python_version" "$install_dir/.venv"
 fi
@@ -71,26 +77,6 @@ chown -R "$app:" "$install_dir"
 
 archivebox_cmd="$install_dir/.venv/bin/archivebox"
 
-#=================================================
-# UPGRADE NODE DEPENDENCIES
-#=================================================
-ynh_script_progression "Upgrading node dependencies..."
-
-pushd "$install_dir"
-    ynh_hide_warnings npm ci
-popd
-
-#=================================================
-# UPDATE A CONFIG FILE
-#=================================================
-ynh_script_progression "Updating a configuration file..." 
-
-ynh_store_file_checksum "$data_dir/ArchiveBox.conf"
-
-ynh_config_add --template="ArchiveBox.conf" --destination="$data_dir/ArchiveBox.conf"
-
-chmod 600 "$data_dir/ArchiveBox.conf"
-chown $app:$app "$data_dir/ArchiveBox.conf"
 
 #=================================================
 # FINISH ARCHIVEBOX SETUP
@@ -98,7 +84,9 @@ chown $app:$app "$data_dir/ArchiveBox.conf"
 ynh_script_progression "Finishing Archivebox Setup" 
 
 pushd "$data_dir"
-    ynh_hide_warnings ynh_exec_as_app $archivebox_cmd init --setup
+    ynh_hide_warnings ynh_exec_as_app $archivebox_cmd init
+    ynh_hide_warnings ynh_exec_as_app $archivebox_cmd install --binproviders apt,env,pip,npm,pnpm
+    ynh_hide_warnings ynh_exec_as_app $archivebox_cmd update --migrate-only  
 popd
 
 #=================================================
